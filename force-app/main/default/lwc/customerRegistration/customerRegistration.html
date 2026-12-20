@@ -1,0 +1,241 @@
+<template>
+    <div class="registration-background">
+    <div class="registration-card-container">
+    <lightning-card title="Customer Registration" icon-name="standard:contact">
+ 
+        <div class="slds-p-around_medium">
+ 
+            <!-- Progress -->
+            <div class="progress-container">
+                <p class="step-text">Step {currentStep} of 3</p>
+ 
+                <lightning-progress-indicator
+                    current-step={currentStep}
+                    type="base"
+                    variant="base">
+ 
+                    <lightning-progress-step
+                        label="Personal Details"
+                        value="1">
+                    </lightning-progress-step>
+ 
+                    <lightning-progress-step
+                        label="Contact & Address"
+                        value="2">
+                    </lightning-progress-step>
+ 
+                    <lightning-progress-step
+                        label="Verification"
+                        value="3">
+                    </lightning-progress-step>
+ 
+                </lightning-progress-indicator>
+            </div>
+ 
+            <!-- STEP 1 -->
+            <template if:true={isStep1}>
+ 
+                <div class="section-header">
+                    <h2>Personal Details</h2>
+                    <p>Please enter your basic information.</p>
+                </div>
+ 
+                <lightning-input
+                    label="First Name"
+                    name="firstName"
+                    value={formData.firstName}
+                    onchange={handleChange}
+                    required>
+                </lightning-input>
+ 
+                <lightning-input
+                    label="Last Name"
+                    name="lastName"
+                    value={formData.lastName}
+                    onchange={handleChange}
+                    required>
+                </lightning-input>
+ 
+                <lightning-input
+                    type="tel"
+                    label="Phone"
+                    name="phone"
+                    value={formData.phone}
+                    onchange={handleChange}
+                    required>
+                </lightning-input>
+ 
+                <div class="button-container">
+                    <lightning-button
+                        variant="brand"
+                        label="Next"
+                        onclick={handleNext}>
+                    </lightning-button>
+                </div>
+ 
+            </template>
+ 
+ 
+            <!-- STEP 2 -->
+            <template if:true={isStep2}>
+ 
+                <div class="section-header">
+                    <h2>Contact & Address</h2>
+                    <p>Enter your contact and address details.</p>
+                </div>
+ 
+                <lightning-input
+                    type="email"
+                    label="Email"
+                    name="email"
+                    value={formData.email}
+                    onchange={handleChange}
+                    required>
+                </lightning-input>
+ 
+                <lightning-textarea
+                    label="Address"
+                    name="address"
+                    value={formData.address}
+                    onchange={handleChange}
+                    required>
+                </lightning-textarea>
+ 
+                <div class="button-container">
+ 
+                    <lightning-button
+                        label="Previous"
+                        onclick={handlePrevious}>
+                    </lightning-button>
+ 
+                    <lightning-button
+                        variant="brand"
+                        label="Next"
+                        onclick={handleNext}>
+                    </lightning-button>
+ 
+                </div>
+ 
+            </template>
+ 
+ 
+            <!-- STEP 3 -->
+            <template if:true={isStep3}>
+ 
+                <div class="section-header">
+                    <h2>Verification & Consent</h2>
+                    <p>Complete the final verification details.</p>
+                </div>
+ 
+                <lightning-input
+                    type="text"
+                    label="Aadhaar Number"
+                    name="aadhaar"
+                    value={formData.aadhaar}
+                    onchange={handleChange}
+                    maxlength="12"
+                    required>
+                </lightning-input>
+
+                                <lightning-input
+                    type="password"
+                    label="Password"
+                    name="password"
+                    value={formData.password}
+                    onchange={handleChange}
+                    required>
+                </lightning-input>
+                
+                <lightning-input
+                    type="password"
+                    label="Confirm Password"
+                    name="confirmPassword"
+                    value={formData.confirmPassword}
+                    onchange={handleChange}
+                    minlength="8"
+                    message-when-too-short="Password must be at least 8 characters."
+                    required>
+                </lightning-input>
+                
+                <lightning-input
+                    type="checkbox"
+                    label="I agree to the disclaimer and the information provided is accurate."
+                    name="disclaimer"
+                    checked={formData.disclaimer}
+                    onchange={handleChange}
+                    required>
+                </lightning-input>
+ 
+                <div class="button-container">
+ 
+                    <lightning-button
+                        label="Previous"
+                        onclick={handlePrevious}>
+                    </lightning-button>
+ 
+                    <lightning-button
+                        variant="brand"
+                        label="Submit Registration"
+                        onclick={handleSubmit}>
+                    </lightning-button>
+ 
+                </div>
+ 
+            </template>
+ 
+        </div>
+ 
+    </lightning-card>
+    </div>
+    </div>
+
+    <template if:true={showSuccessModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="registration-success-heading"
+            class="slds-modal slds-fade-in-open">
+    
+            <div class="slds-modal__container">
+    
+                <header class="slds-modal__header">
+                    <h2
+                        id="registration-success-heading"
+                        class="slds-text-heading_medium">
+                        Registration Successful
+                    </h2>
+                </header>
+    
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>
+                        Your account has been created successfully.
+                    </p>
+    
+                    <p class="slds-m-top_small">
+                        You can now login using your registered email address.
+                    </p>
+                </div>
+    
+                <footer class="slds-modal__footer">
+    
+                    <lightning-button
+                        label="Close"
+                        onclick={handleCloseSuccessModal}>
+                    </lightning-button>
+    
+                    <lightning-button
+                        class="slds-m-left_small"
+                        variant="brand"
+                        label="Login"
+                        onclick={handleLogin}>
+                    </lightning-button>
+    
+                </footer>
+    
+            </div>
+        </section>
+    
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>

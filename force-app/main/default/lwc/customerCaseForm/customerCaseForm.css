@@ -1,0 +1,227 @@
+:host {
+    --purple-primary: #7c3aed;
+    --purple-dark: #581c87;
+    --purple-deep: #3b0764;
+    --purple-bright: #9333ea;
+    --purple-light: #a855f7;
+    --purple-soft: #f5f0ff;
+    --purple-border: #d8c4f5;
+
+    --text-dark: #2d2438;
+    --text-muted: #6f6678;
+}
+
+
+/* ==========================================
+   BACKGROUND
+   ========================================== */
+
+.case-page-background {
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 3.5rem 1.5rem 8rem;
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    box-sizing: border-box;
+}
+
+
+/* ==========================================
+   FORM CONTAINER
+   ========================================== */
+
+.case-form-container {
+    width: 85%;
+    max-width: 780px;
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   LIGHTNING CARD
+   ========================================== */
+
+.case-form-container lightning-card {
+    --slds-c-card-color-background:
+        rgba(255, 255, 255, 0.93);
+
+    --slds-c-card-radius-border: 18px;
+
+    --slds-c-card-shadow:
+        0 16px 45px rgba(75, 25, 120, 0.25);
+}
+
+
+/* ==========================================
+   FORM SPACING
+   ========================================== */
+
+.slds-p-around_medium {
+    padding: 1.75rem;
+}
+
+.slds-m-top_medium {
+    margin-top: 1.25rem;
+}
+
+.slds-m-top_large {
+    margin-top: 1.75rem;
+}
+
+
+/* ==========================================
+   INPUTS
+   ========================================== */
+
+lightning-input,
+lightning-combobox,
+lightning-textarea {
+    --slds-c-input-color-border: #cfb8ed;
+    --slds-c-input-radius-border: 8px;
+
+    display: block;
+}
+
+
+/* ==========================================
+   PURPLE BUTTON
+   ========================================== */
+
+lightning-button[variant="brand"] {
+    --slds-c-button-brand-color-background: #7c3aed;
+    --slds-c-button-brand-color-background-hover: #581c87;
+
+    --slds-c-button-brand-color-border: #7c3aed;
+    --slds-c-button-brand-color-border-hover: #581c87;
+
+    --slds-c-button-brand-text-color: #ffffff;
+}
+
+
+/* ==========================================
+   SUCCESS MESSAGE
+   ========================================== */
+
+.success-message {
+    padding: 0.85rem 1rem;
+
+    border-radius: 10px;
+
+    border: 1px solid #b99be5;
+
+    background:
+        rgba(237, 225, 255, 0.94);
+
+    color: #4c1d95;
+
+    font-weight: 500;
+}
+
+
+/* ==========================================
+   ERROR MESSAGE
+   ========================================== */
+
+.error-message {
+    padding: 0.85rem 1rem;
+
+    border-radius: 10px;
+
+    background: rgba(252, 232, 230, 0.95);
+
+    color: #b3261e;
+
+    border: 1px solid #f1b8b4;
+}
+
+
+/* ==========================================
+   SUCCESS MODAL
+   ========================================== */
+
+.slds-modal__container {
+    width: 90%;
+    max-width: 520px;
+}
+
+
+.slds-modal__header {
+    background:
+        linear-gradient(
+            135deg,
+            #581c87 0%,
+            #7c3aed 55%,
+            #a855f7 100%
+        );
+
+    padding: 1.5rem;
+
+    border-bottom: none;
+
+    border-radius: 16px 16px 0 0;
+}
+
+
+.slds-modal__header h2 {
+    color: white;
+
+    font-weight: 700;
+}
+
+
+.slds-modal__content {
+    padding: 2rem;
+
+    text-align: center;
+
+    color: var(--text-dark);
+
+    line-height: 1.6;
+}
+
+
+.slds-modal__content strong {
+    color: var(--purple-dark);
+}
+
+
+.slds-modal__footer {
+    background: #faf7ff;
+
+    border-top:
+        1px solid var(--purple-border);
+
+    border-radius: 0 0 16px 16px;
+}
+
+
+.slds-backdrop_open {
+    background:
+        rgba(46, 16, 101, 0.55);
+}
+
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .case-page-background {
+        padding: 1.5rem 1rem 6rem;
+
+        background-position: center center;
+    }
+
+    .case-form-container {
+        width: 100%;
+    }
+
+    .slds-p-around_medium {
+        padding: 1.25rem;
+    }
+}

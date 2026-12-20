@@ -1,0 +1,371 @@
+:host {
+    --purple-primary: #7c3aed;
+    --purple-dark: #581c87;
+    --purple-deep: #3b0764;
+    --purple-light: #a855f7;
+
+    --lavender-soft: #f3e8ff;
+    --lavender-border: rgba(124, 58, 237, 0.28);
+
+    --text-dark: #2d1737;
+    --text-muted: #66506f;
+}
+
+
+/* ==========================================
+   PAGE BACKGROUND
+   ========================================== */
+
+.cases-page-background {
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 3rem 1.5rem;
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    box-sizing: border-box;
+
+    border-radius: 16px;
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+   ========================================== */
+
+.cases-main-container {
+    width: 88%;
+    max-width: 1050px;
+
+    margin: 0 auto;
+}
+
+
+/* ==========================================
+   MAIN LIGHTNING CARD
+   ========================================== */
+
+.cases-main-container lightning-card {
+    --slds-c-card-color-background:
+        rgba(255, 255, 255, 0.55);
+
+    --slds-c-card-radius-border: 20px;
+
+    --slds-c-card-shadow:
+        0 16px 45px rgba(76, 29, 149, 0.18);
+}
+
+
+/* ==========================================
+   MAIN CONTENT
+   ========================================== */
+
+.slds-p-around_medium {
+    padding: 1.5rem;
+}
+
+
+/* ==========================================
+   INDIVIDUAL CASE CARDS
+   ========================================== */
+
+.case-card {
+    padding: 1.4rem 1.5rem;
+
+    margin-bottom: 1.25rem;
+
+    border-radius: 18px;
+
+    border:
+        1px solid rgba(124, 58, 237, 0.24);
+
+    background:
+        rgba(255, 255, 255, 0.48);
+
+    box-shadow:
+        0 8px 24px rgba(76, 29, 149, 0.12);
+
+    backdrop-filter: blur(3px);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+}
+
+
+.case-card:hover {
+    transform: translateY(-2px);
+
+    background:
+        rgba(255, 255, 255, 0.60);
+
+    border-color:
+        rgba(124, 58, 237, 0.45);
+
+    box-shadow:
+        0 12px 30px rgba(76, 29, 149, 0.18);
+}
+
+
+/* ==========================================
+   CASE HEADER
+   ========================================== */
+
+.case-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 1rem;
+
+    padding-bottom: 0.9rem;
+    margin-bottom: 1rem;
+
+    border-bottom:
+        1px solid rgba(124, 58, 237, 0.18);
+}
+
+
+.case-header h2 {
+    margin: 0;
+
+    color: var(--purple-dark);
+
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+
+/* ==========================================
+   STATUS BADGE
+   ========================================== */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+
+    padding: 0.38rem 0.9rem;
+
+    border-radius: 999px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #6d28d9,
+            #9333ea,
+            #c026d3
+        );
+
+    color: #ffffff;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+
+    letter-spacing: 0.3px;
+
+    box-shadow:
+        0 4px 12px rgba(109, 40, 217, 0.25);
+}
+
+
+/* ==========================================
+   CASE DETAILS
+   ========================================== */
+
+.case-details {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 0.8rem 2rem;
+}
+
+
+.case-details p {
+    margin: 0;
+
+    color: var(--text-dark);
+
+    font-size: 0.95rem;
+    line-height: 1.55;
+}
+
+
+.case-details strong {
+    color: var(--purple-dark);
+
+    font-weight: 700;
+
+    margin-right: 0.35rem;
+}
+
+
+/* Description uses full width */
+
+.case-details p:nth-child(4) {
+    grid-column: 1 / -1;
+}
+
+
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
+
+.empty-state {
+    margin: 1.5rem 0;
+
+    padding: 2.75rem 2rem;
+
+    text-align: center;
+
+    border-radius: 20px;
+
+    border:
+        1px solid rgba(124, 58, 237, 0.22);
+
+    background:
+        rgba(255, 255, 255, 0.35);
+
+    box-shadow:
+        0 8px 24px rgba(76, 29, 149, 0.10);
+
+    backdrop-filter: blur(3px);
+}
+
+
+.empty-state h2 {
+    margin-bottom: 0.65rem;
+
+    color: var(--purple-dark);
+
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+
+.empty-state p {
+    margin: 0;
+
+    color: #513f5d;
+
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   ERROR STATE
+   ========================================== */
+
+.error-state {
+    margin: 1.5rem 0;
+
+    padding: 1rem 1.25rem;
+
+    border-radius: 14px;
+
+    border:
+        1px solid rgba(190, 24, 93, 0.25);
+
+    background:
+        rgba(255, 240, 245, 0.72);
+
+    color: #9f1239;
+
+    font-weight: 600;
+
+    box-shadow:
+        0 6px 18px rgba(159, 18, 57, 0.08);
+}
+
+
+/* ==========================================
+   LOADING SPINNER AREA
+   ========================================== */
+
+lightning-spinner {
+    --lwc-brandPrimary: #7c3aed;
+    --lwc-brandPrimaryActive: #581c87;
+}
+
+
+/* ==========================================
+   MOBILE
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .cases-page-background {
+        min-height: 100vh;
+
+        padding: 1.5rem 1rem;
+
+        background-size: cover;
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-attachment: scroll;
+
+        border-radius: 10px;
+    }
+
+
+    .cases-main-container {
+        width: 100%;
+        max-width: 100%;
+
+        margin: 0 auto;
+    }
+
+
+    .slds-p-around_medium {
+        padding: 1rem;
+    }
+
+
+    .case-card {
+        padding: 1.1rem;
+
+        margin-bottom: 1rem;
+
+        border-radius: 15px;
+    }
+
+
+    .case-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 0.65rem;
+    }
+
+
+    .case-details {
+        grid-template-columns: 1fr;
+
+        gap: 0.7rem;
+    }
+
+
+    .case-details p:nth-child(4) {
+        grid-column: auto;
+    }
+
+
+    .empty-state {
+        padding: 2rem 1rem;
+
+        border-radius: 16px;
+    }
+
+
+    .empty-state h2 {
+        font-size: 1.2rem;
+    }
+}

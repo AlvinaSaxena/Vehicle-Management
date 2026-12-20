@@ -1,0 +1,217 @@
+.vehicle-container {
+    padding: 1rem;
+}
+ 
+.vehicle-card {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+    background: white;
+}
+ 
+.vehicle-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+}
+ 
+.vehicle-header h2 {
+    font-size: 1.3rem;
+    font-weight: 600;
+}
+ 
+.registration {
+    font-weight: 600;
+}
+ 
+.vehicle-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+ 
+.vehicle-details div {
+    display: flex;
+    flex-direction: column;
+}
+ 
+.label {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+ 
+.empty-state {
+    text-align: center;
+    padding: 2rem;
+}
+ 
+.error-state {
+    padding: 1rem;
+    border-radius: 8px;
+}
+
+.case-button-container {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.top-actions {
+    display: flex;
+    justify-content: flex-end;
+    padding: 0 1rem 1rem 1rem;
+}
+
+:host {
+    --purple-primary: #7c3aed;
+    --purple-bright: #9333ea;
+    --purple-dark: #4c1d95;
+    --purple-deep: #2e1065;
+    --purple-soft: #f5f0ff;
+    --purple-border: rgba(168, 85, 247, 0.35);
+}
+
+
+/* =========================================
+   PAGE BACKGROUND
+   ========================================= */
+
+.vehicle-page-background {
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 5rem 2.5rem 2.5rem;
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   MAIN CONTENT
+   ========================================= */
+
+.vehicle-content {
+    width: 94%;
+    max-width: 1250px;
+
+    margin: 0 auto;
+}
+
+
+/* =========================================
+   MAIN LIGHTNING CARD
+   ========================================= */
+
+.vehicle-content lightning-card {
+    --slds-c-card-color-background:
+        rgba(255, 255, 255, 0.91);
+
+    --slds-c-card-radius-border: 20px;
+
+    --slds-c-card-shadow:
+        0 15px 45px rgba(30, 5, 55, 0.35);
+}
+
+
+/* =========================================
+   HEADINGS
+   ========================================= */
+
+h1,
+h2,
+h3 {
+    color: var(--purple-dark);
+}
+
+
+/* =========================================
+   VEHICLE CARDS
+   ========================================= */
+
+.vehicle-card {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.95),
+            rgba(248, 242, 255, 0.93)
+        );
+
+    border: 1px solid var(--purple-border);
+
+    border-radius: 16px;
+
+    padding: 1.5rem;
+
+    margin-bottom: 1.25rem;
+
+    box-shadow:
+        0 5px 18px rgba(76, 29, 149, 0.12);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.vehicle-card:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 10px 25px rgba(76, 29, 149, 0.20);
+}
+
+
+/* =========================================
+   PURPLE BUTTONS
+   ========================================= */
+
+lightning-button[variant="brand"] {
+    --slds-c-button-brand-color-background: #7c3aed;
+    --slds-c-button-brand-color-background-hover: #5b21b6;
+
+    --slds-c-button-brand-color-border: #7c3aed;
+    --slds-c-button-brand-color-border-hover: #5b21b6;
+
+    --slds-c-button-brand-text-color: #ffffff;
+}
+
+
+/* =========================================
+   DIVIDERS
+   ========================================= */
+
+hr {
+    border: none;
+    border-top: 1px solid rgba(124, 58, 237, 0.18);
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .vehicle-page-background {
+        padding: 1rem;
+        background-position: center top;
+        background-attachment: scroll;
+    }
+
+    .vehicle-content {
+        width: 88%;
+        max-width: 1150px;
+        margin: 0 auto;
+    }
+
+    .vehicle-card {
+        padding: 1rem;
+    }
+}

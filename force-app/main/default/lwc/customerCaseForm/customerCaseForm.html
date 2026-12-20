@@ -1,0 +1,135 @@
+<template>
+    <div class="case-page-background">
+    <div class="case-form-container">
+    <lightning-card title="Raise a Service Case" icon-name="standard:case">
+ 
+        <div class="slds-p-around_medium">
+ 
+            <!-- Vehicle -->
+            <lightning-combobox
+                name="vehicle"
+                label="Select Vehicle"
+                value={selectedVehicleId}
+                options={vehicleOptions}
+                onchange={handleVehicleChange}
+                required
+                disabled>
+            </lightning-combobox>
+ 
+            <!-- Problem Type -->
+            <lightning-combobox
+                class="slds-m-top_medium"
+                name="problemType"
+                label="Problem Type"
+                value={problemType}
+                options={problemTypeOptions}
+                onchange={handleProblemTypeChange}
+                required>
+            </lightning-combobox>
+ 
+            <!-- Subject -->
+            <lightning-input
+                class="slds-m-top_medium"
+                name="subject"
+                label="Subject"
+                value={subject}
+                onchange={handleSubjectChange}
+                maxlength="255"
+                required>
+            </lightning-input>
+ 
+            <!-- Description -->
+            <lightning-textarea
+                class="slds-m-top_medium"
+                name="description"
+                label="Describe the Problem"
+                value={description}
+                onchange={handleDescriptionChange}
+                required>
+            </lightning-textarea>
+ 
+            <!-- Submit -->
+            <div class="slds-m-top_large">
+                <lightning-button
+                    variant="brand"
+                    label="Submit Case"
+                    onclick={handleSubmit}
+                    disabled={isSubmitting}>
+                </lightning-button>
+            </div>
+ 
+            <!-- Success Message -->
+            <template if:true={successMessage}>
+                <div class="slds-m-top_medium success-message">
+                    {successMessage}
+                </div>
+            </template>
+ 
+            <!-- Error Message -->
+            <template if:true={errorMessage}>
+                <div class="slds-m-top_medium error-message">
+                    {errorMessage}
+                </div>
+            </template>
+ 
+        </div>
+ 
+    </lightning-card>
+
+    </div>
+    </div>
+
+    <template if:true={showSuccessModal}>
+        <section
+            role="dialog"
+            tabindex="-1"
+            aria-modal="true"
+            aria-labelledby="success-heading"
+            class="slds-modal slds-fade-in-open">
+    
+            <div class="slds-modal__container">
+    
+                <header class="slds-modal__header">
+                    <h2
+                        id="success-heading"
+                        class="slds-text-heading_medium">
+                        Case Created Successfully
+                    </h2>
+                </header>
+    
+                <div class="slds-modal__content slds-p-around_medium">
+                    <p>
+                        Your service case
+                        <strong>{createdCaseNumber}</strong>
+                        has been created successfully.
+                    </p>
+    
+                    <p class="slds-m-top_small">
+                        You can view your case and track its status from
+                        <strong>My Cases</strong>.
+                    </p>
+                </div>
+    
+                <footer class="slds-modal__footer">
+    
+                    <lightning-button
+                        label="Close"
+                        onclick={handleCloseSuccessModal}>
+                    </lightning-button>
+    
+                    <lightning-button
+                        class="slds-m-left_small"
+                        variant="brand"
+                        label="View My Cases"
+                        onclick={handleViewCases}>
+                    </lightning-button>
+    
+                </footer>
+    
+            </div>
+        </section>
+    
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+    
+</template>

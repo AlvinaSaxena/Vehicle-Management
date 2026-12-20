@@ -1,0 +1,119 @@
+<template>
+
+    <div class="cases-page-background">
+
+        <div class="cases-main-container">
+
+            <lightning-card
+                title="My Service Cases"
+                icon-name="standard:case">
+
+                <div class="slds-p-around_medium">
+
+                    <template if:true={isLoading}>
+                        <lightning-spinner
+                            alternative-text="Loading cases">
+                        </lightning-spinner>
+                    </template>
+
+
+                    <template if:true={hasCases}>
+
+                        <template
+                            for:each={cases}
+                            for:item="caseRecord">
+
+                            <div
+                                key={caseRecord.Id}
+                                class="case-card slds-box slds-m-bottom_medium">
+
+                                <div class="case-header">
+
+                                    <h2>
+                                        Case #{caseRecord.CaseNumber}
+                                    </h2>
+
+                                    <span class="status">
+                                        {caseRecord.Status}
+                                    </span>
+
+                                </div>
+
+
+                                <div class="case-details">
+
+                                    <p>
+                                        <strong>Vehicle:</strong>
+                                        {caseRecord.Vehicle__r.Name}
+                                        -
+                                        {caseRecord.Vehicle__r.Vehicle_Registration_Number__c}
+                                    </p>
+
+                                    <p>
+                                        <strong>Problem Type:</strong>
+                                        {caseRecord.Problem_Type__c}
+                                    </p>
+
+                                    <p>
+                                        <strong>Subject:</strong>
+                                        {caseRecord.Subject}
+                                    </p>
+
+                                    <p>
+                                        <strong>Description:</strong>
+                                        {caseRecord.Description}
+                                    </p>
+
+                                    <p>
+                                        <strong>Priority:</strong>
+                                        {caseRecord.Priority}
+                                    </p>
+
+                                    <p>
+                                        <strong>Created:</strong>
+                                        {caseRecord.CreatedDate}
+                                    </p>
+
+                                </div>
+
+                            </div>
+
+                        </template>
+
+                    </template>
+
+
+                    <template if:true={showNoCases}>
+
+                        <div class="empty-state">
+
+                            <h2>
+                                No service cases found
+                            </h2>
+
+                            <p>
+                                You have not raised any service cases yet.
+                            </p>
+
+                        </div>
+
+                    </template>
+
+
+                    <template if:true={errorMessage}>
+
+                        <div class="error-state">
+                            {errorMessage}
+                        </div>
+
+                    </template>
+
+                </div>
+
+            </lightning-card>
+
+        </div>
+
+    </div>
+
+</template>

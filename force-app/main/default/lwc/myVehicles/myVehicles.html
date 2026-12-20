@@ -1,0 +1,104 @@
+<template>
+    <div class="vehicle-page-background">
+    <div class="vehicle-content">
+    <lightning-card
+        title="My Vehicles"
+        icon-name="standard:product"
+    >
+    
+    <div class="top-actions">
+        <lightning-button
+            variant="brand"
+            label="View My Cases"
+            onclick={handleViewCases}>
+        </lightning-button>
+    </div>
+
+        <div class="vehicle-container">
+ 
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading vehicles">
+                </lightning-spinner>
+            </template>
+ 
+            <template if:true={hasVehicles}>
+                <template for:each={vehicles} for:item="vehicle">
+ 
+                    <div
+                        key={vehicle.Id}
+                        class="vehicle-card"
+                    >
+                        <div class="vehicle-header">
+                            <h2>{vehicle.Name}</h2>
+                            <span class="registration">
+                                {vehicle.Vehicle_Registration_Number__c}
+                            </span>
+                        </div>
+ 
+                        <div class="vehicle-details">
+ 
+                            <div>
+                                <span class="label">
+                                    Date of Sale
+                                </span>
+                                <span>
+                                    {vehicle.Date_Of_Sale__c}
+                                </span>
+                            </div>
+ 
+                            <div>
+                                <span class="label">
+                                    Warranty Start
+                                </span>
+                                <span>
+                                    {vehicle.Warranty_Start_Date__c}
+                                </span>
+                            </div>
+ 
+                            <div>
+                                <span class="label">
+                                    Warranty End
+                                </span>
+                                <span>
+                                    {vehicle.Warranty_End_Date__c}
+                                </span>
+                            </div>
+ 
+                        </div>
+
+                        <div class="case-button-container">
+                            <lightning-button
+                                variant="brand"
+                                label="Raise Service Case"
+                                data-vehicle-id={vehicle.Id}
+                                onclick={handleRaiseCase}>
+                            </lightning-button>
+                        </div>
+                        
+                    </div>
+ 
+                </template>
+            </template>
+ 
+            <template if:true={showNoVehicles}>
+                <div class="empty-state">
+                    <h2>No vehicles assigned</h2>
+                    <p>
+                        You currently don't have any vehicles
+                        assigned to your account.
+                    </p>
+                </div>
+            </template>
+ 
+            <template if:true={errorMessage}>
+                <div class="error-state">
+                    {errorMessage}
+                </div>
+            </template>
+ 
+        </div>
+    </lightning-card>
+    </div>
+    </div>
+</template>

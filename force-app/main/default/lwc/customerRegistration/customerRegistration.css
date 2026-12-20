@@ -1,0 +1,202 @@
+:host {
+    --primary-purple: #6f2dbd;
+    --primary-purple-dark: #54208f;
+    --primary-purple-light: #8b5cf6;
+    --purple-soft: #f5f0ff;
+    --purple-border: #ded0f7;
+    --text-dark: #2d2438;
+    --text-muted: #6f6678;
+}
+
+
+/* ==========================================
+   MAIN REGISTRATION AREA
+   ========================================== */
+
+.slds-p-around_medium {
+    padding: 2rem;
+}
+
+
+/* ==========================================
+   PROGRESS SECTION
+   ========================================== */
+
+.progress-container {
+    margin-bottom: 2rem;
+    padding: 1.25rem 1.5rem;
+    background: linear-gradient(
+        135deg,
+        #f8f4ff 0%,
+        #f0e8ff 100%
+    );
+    border: 1px solid var(--purple-border);
+    border-radius: 14px;
+}
+
+.step-text {
+    text-align: center;
+    color: var(--primary-purple);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 1rem;
+}
+
+
+/* ==========================================
+   SECTION HEADER
+   ========================================== */
+
+.section-header {
+    margin-bottom: 1.75rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ece4f7;
+}
+
+.section-header h2 {
+    color: var(--primary-purple-dark);
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   INPUT FIELDS
+   ========================================== */
+
+lightning-input,
+lightning-textarea {
+    display: block;
+    margin-bottom: 1.25rem;
+}
+
+
+/* ==========================================
+   BUTTON AREA
+   ========================================== */
+
+.button-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+
+    border-top: 1px solid #ece4f7;
+}
+
+
+/* Purple brand buttons */
+lightning-button[variant="brand"] {
+    --slds-c-button-brand-color-background: #6f2dbd;
+    --slds-c-button-brand-color-background-hover: #54208f;
+    --slds-c-button-brand-color-border: #6f2dbd;
+    --slds-c-button-brand-color-border-hover: #54208f;
+    --slds-c-button-brand-text-color: #ffffff;
+}
+
+
+/* ==========================================
+   SUCCESS MODAL
+   ========================================== */
+
+.slds-modal__container {
+    max-width: 520px;
+    width: 90%;
+}
+
+.slds-modal__header {
+    background: linear-gradient(
+        135deg,
+        #6f2dbd 0%,
+        #8b5cf6 100%
+    );
+
+    border-radius: 14px 14px 0 0;
+    border-bottom: none;
+    padding: 1.5rem;
+}
+
+.slds-modal__header h2 {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.slds-modal__content {
+    padding: 2rem;
+    color: var(--text-dark);
+    text-align: center;
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.slds-modal__footer {
+    background: #faf8ff;
+    border-top: 1px solid var(--purple-border);
+    border-radius: 0 0 14px 14px;
+}
+
+.slds-backdrop_open {
+    background: rgba(39, 20, 58, 0.55);
+}
+
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 600px) {
+
+    .slds-p-around_medium {
+        padding: 1.25rem;
+    }
+
+    .progress-container {
+        padding: 1rem;
+    }
+
+    .section-header h2 {
+        font-size: 1.3rem;
+    }
+
+    .button-container {
+        gap: 0.75rem;
+    }
+}
+
+.registration-background {
+    min-height: 100vh;
+    width: 100%;
+
+    padding: 3rem 1.5rem;
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+.registration-background lightning-card {
+    --slds-c-card-color-background: rgba(255, 255, 255, 0.94);
+    --slds-c-card-radius-border: 18px;
+    --slds-c-card-shadow:
+        0 12px 35px rgba(42, 20, 75, 0.22);
+}
+
+.registration-card-container {
+    width: 90%;
+    max-width: 900px;
+    margin: 0 auto;
+}
