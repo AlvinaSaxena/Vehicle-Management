@@ -87,28 +87,6 @@ Vehicle-Management-Salesforce/
 
 ---
 
-## 🎥 Project Demonstration
-
-A complete walkthrough can showcase the homepage, registration form, portal design, and resulting Salesforce records.
-
-**Demo video:** Add a link to your sanitized project walkthrough here after recording and uploading it.
-
-> Use test data only. Hide credentials, personal identifiers, internal Salesforce URLs, and any company information.
-
----
-
-## 📸 Screenshots
-
-Suggested screenshots to add in a `screenshots/` folder:
-- Homepage and portal branding
-- Customer registration form
-- Registration confirmation
-- Customer portal pages
-
-Add images here after reviewing them for sensitive information.
-
----
-
 ## 🧰 Technologies Used
 | Technology | Purpose |
 |---|---|
